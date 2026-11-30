@@ -1,0 +1,91 @@
+{
+  "name": "Senate office disbursements",
+  "description": "Course 1 payload: summary totals and every payroll or non-payroll disbursement line item for one office × funding-year block in a Report of the Secretary of the Senate PDF.",
+  "defs": {
+    "main": {
+      "type": "object",
+      "required": [
+        "netFundsAvailableCents",
+        "netExpendituresPeriodCents",
+        "totalFundingYtdCents",
+        "unexpendedBalanceCents",
+        "rows"
+      ],
+      "properties": {
+        "netFundsAvailableCents": {
+          "type": "integer",
+          "description": "ORGANIZATION TOTALS value under NET FUNDS AVAILABLE AS OF <periodStart>, in integer cents."
+        },
+        "netExpendituresPeriodCents": {
+          "type": "integer",
+          "description": "ORGANIZATION TOTALS value under NET EXPENDITURES FOR THE PERIOD, in integer cents (keep printed sign, usually negative or 0)."
+        },
+        "totalFundingYtdCents": {
+          "type": "integer",
+          "description": "ORGANIZATION TOTALS value under TOTAL FUNDING YTD, in integer cents (keep printed sign)."
+        },
+        "unexpendedBalanceCents": {
+          "type": "integer",
+          "description": "UNEXPENDED BALANCE AS OF <periodEnd>, in integer cents."
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#row"
+          },
+          "maxLength": 20000
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "required": ["kind", "payee", "description", "amountCents"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "Row type: payroll (no document number or posted date, salary line) or expense (non-payroll disbursement line).",
+          "knownValues": ["payroll", "expense"],
+          "maxLength": 16
+        },
+        "documentNo": {
+          "type": "string",
+          "description": "DOCUMENT NO. as printed (such as VSA2605214). Omit when blank (e.g. payroll rows).",
+          "maxLength": 64
+        },
+        "datePosted": {
+          "type": "string",
+          "description": "DATE POSTED normalized to YYYY-MM-DD. Omit when blank.",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "payee": {
+          "type": "string",
+          "description": "PAYEE NAME as printed, joining wrapped lines with a single space.",
+          "maxLength": 256
+        },
+        "serviceStart": {
+          "type": "string",
+          "description": "OBLIGATION/SERVICE DATES START normalized to YYYY-MM-DD. Omit when blank.",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "serviceEnd": {
+          "type": "string",
+          "description": "OBLIGATION/SERVICE DATES END normalized to YYYY-MM-DD. Omit when blank.",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "description": {
+          "type": "string",
+          "description": "DESCRIPTION (or employee title on payroll rows) as printed, joining wrapped lines with a single space.",
+          "maxLength": 512
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "AMOUNT ($) in integer cents (e.g. $774.96 -> 77496, -$12.50 -> -1250)."
+        }
+      }
+    }
+  }
+}

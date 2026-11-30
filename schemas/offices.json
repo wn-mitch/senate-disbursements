@@ -1,0 +1,87 @@
+{
+  "name": "Senate office expenditure index",
+  "description": "Course 0 payload: every DETAILED AND SUMMARY STATEMENT OF EXPENDITURES block in a Report of the Secretary of the Senate PDF, in page order, with the 1-based PDF pages each block covers.",
+  "defs": {
+    "main": {
+      "type": "object",
+      "required": ["congress", "documentNumber", "periodStart", "periodEnd", "part", "offices"],
+      "properties": {
+        "congress": {
+          "type": "integer",
+          "description": "Congress number from the cover page, such as 119.",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "documentNumber": {
+          "type": "string",
+          "description": "Senate Document number from the cover page, such as 119-8.",
+          "maxLength": 32
+        },
+        "periodStart": {
+          "type": "string",
+          "description": "Reporting period start date from the cover page, as YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "periodEnd": {
+          "type": "string",
+          "description": "Reporting period end date from the cover page, as YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "part": {
+          "type": "string",
+          "description": "Part label from the cover page (such as Part I or Part II), or Full when unsplit.",
+          "maxLength": 32
+        },
+        "offices": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#office"
+          },
+          "maxLength": 5000
+        }
+      }
+    },
+    "office": {
+      "type": "object",
+      "required": ["office", "fundingYear", "appropriation", "pages"],
+      "properties": {
+        "office": {
+          "type": "string",
+          "description": "Organization/office heading exactly as printed at top-left of the statement block (joined with single spaces if wrapped), such as PRESIDENT PRO TEMPORE (R).",
+          "maxLength": 256
+        },
+        "fundingYear": {
+          "type": "string",
+          "description": "Funding Year value as printed (such as 2026 or 26/28).",
+          "maxLength": 32
+        },
+        "appropriation": {
+          "type": "string",
+          "description": "Appropriation heading printed below Funding Year, joined with single spaces if wrapped, such as SALARIES, OFFICERS AND EMPLOYEES.",
+          "maxLength": 512
+        },
+        "pages": {
+          "type": "ref",
+          "ref": "#pages"
+        }
+      }
+    },
+    "pages": {
+      "type": "object",
+      "required": ["first", "last"],
+      "properties": {
+        "first": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "last": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

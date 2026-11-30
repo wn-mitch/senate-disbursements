@@ -1,0 +1,89 @@
+{
+  "schemas": {
+    "offices": "schemas/offices.json",
+    "disbursements": "schemas/disbursements.json"
+  },
+  "procedures": {
+    "offices": {
+      "dir": "procedures/offices",
+      "name": "Index office expenditure blocks in a Senate report",
+      "tools": ["source.region", "source.split", "pdf.text", "pdf.render"],
+      "license": "CC0-1.0"
+    },
+    "disbursements": {
+      "dir": "procedures/disbursements",
+      "name": "Transcribe one Senate office's disbursements",
+      "tools": ["source.region", "source.split", "pdf.text", "pdf.render"],
+      "license": "CC0-1.0"
+    }
+  },
+  "sources": [
+    {
+      "hash": {
+        "alg": "sha256",
+        "value": "c95fe73de400dbfaa213ca6d1f74fa927285df7330654c7c9a1055d3c624c71f"
+      },
+      "mimeType": "application/pdf",
+      "size": 6349071,
+      "urls": [
+        "https://www.govinfo.gov/content/pkg/GPO-CDOC-119sdoc8/pdf/GPO-CDOC-119sdoc8-1.pdf"
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "hash": {
+        "alg": "sha256",
+        "value": "7ceae9e34494c5aebe5b1fcc9354535623f167dd1cbe0bd884bde916331457d1"
+      },
+      "mimeType": "application/pdf",
+      "size": 6583858,
+      "urls": [
+        "https://www.govinfo.gov/content/pkg/GPO-CDOC-119sdoc8/pdf/GPO-CDOC-119sdoc8-2.pdf"
+      ],
+      "license": "CC0-1.0"
+    }
+  ],
+  "policy": {
+    "thresholds": {
+      "openChildrenPpm": 200000,
+      "finalizeCreditPpm": 200000,
+      "exportPpm": 200000,
+      "stopRoutingPpm": 350000
+    }
+  },
+  "project": {
+    "name": "Report of the Secretary of the Senate (Disbursements)",
+    "description": "Payroll and vendor disbursement line items and office summary totals extracted from official semiannual Reports of the Secretary of the Senate (PDFs on GovInfo). Pilot sources cover April 1–September 30, 2026 (S. Doc. 119-8, Parts I & II).",
+    "status": "active",
+    "tags": ["senate", "disbursements", "congress", "finance", "govinfo"],
+    "scope": {
+      "$type": "org.cairnsproto.draft.project#enumeratedScope",
+      "sources": [
+        { "alg": "sha256", "value": "c95fe73de400dbfaa213ca6d1f74fa927285df7330654c7c9a1055d3c624c71f" },
+        { "alg": "sha256", "value": "7ceae9e34494c5aebe5b1fcc9354535623f167dd1cbe0bd884bde916331457d1" }
+      ]
+    },
+    "courses": [
+      {
+        "id": "offices",
+        "markType": "org.cairnsproto.draft.mark#pdfRegion",
+        "schema": "offices",
+        "procedure": "offices",
+        "compose": "concat",
+        "splitRule": { "unit": "pages", "size": 25 },
+        "bounds": "closed"
+      },
+      {
+        "id": "disbursements",
+        "parent": "offices",
+        "split": "/offices",
+        "markType": "org.cairnsproto.draft.mark#jsonPointer",
+        "schema": "disbursements",
+        "procedure": "disbursements",
+        "compose": "concat",
+        "bounds": "closed"
+      }
+    ]
+  },
+  "expectedSponsors": 2
+}
